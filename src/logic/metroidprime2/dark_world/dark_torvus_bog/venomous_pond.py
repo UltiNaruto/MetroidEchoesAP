@@ -46,7 +46,7 @@ class VenomousPond_BroodingGroundSide(MetroidPrime2Region):
             ]),
         ),
         MetroidPrime2Exit(
-            destination="Dark Torvus Bog - Brooding Ground (Venomous Pond Side)",
+            destination="Dark Torvus Bog - Brooding Ground (Venomous Pond Side Lower)",
             door=DoorCover.Any,
             rule=lambda state, player: condition_and([
                 # consider the amount of energy tank to return to safety
