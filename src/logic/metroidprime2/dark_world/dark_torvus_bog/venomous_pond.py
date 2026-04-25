@@ -302,13 +302,11 @@ class VenomousPond_TempleAccessSide(MetroidPrime2Region):
         MetroidPrime2Exit(
             destination="Dark Torvus Bog - Dark Torvus Temple Access (Venomous Pond Side)",
             door=DoorCover.Light,
-            rule=lambda state, player: condition_and([
-                condition_or([
-                    # consider the amount of energy tank to return to safety
-                    state.count("Energy Tank", player) >= 1,
-                    has_dark_suit(state, player),
-                    has_light_suit(state, player),
-                ]),
+            rule=lambda state, player: condition_or([
+                # consider the amount of energy tank to return to safety
+                state.count("Energy Tank", player) >= 1,
+                has_dark_suit(state, player),
+                has_light_suit(state, player),
             ]),
         ),
         MetroidPrime2Exit(

@@ -32,16 +32,14 @@ class BroodingGround_ForgottenBridgeSideLower(MetroidPrime2Region):
         MetroidPrime2Exit(
             destination="Dark Torvus Bog - Brooding Ground (Venomous Pond Side Upper)",
             door=DoorCover.Opened,
-            rule=lambda state, player: condition_or([
+            rule=lambda state, player: condition_and([
                 # consider the amount of energy tank to return to safety
-                condition_and([
-                    can_activate_safe_zone(state, player),
-                    condition_or([
-                        state.count("Energy Tank", player) >= 1,
-                        has_dark_suit(state, player),
-                    ]),
+                condition_or([
+                    state.count("Energy Tank", player) >= 1,
+                    has_dark_suit(state, player),
+                    has_light_suit(state, player),
                 ]),
-                has_light_suit(state, player),
+                can_use_light_beam(state, player),
             ]),
         ),
     ]
@@ -61,6 +59,7 @@ class BroodingGround_ForgottenBridgeSideUpper(MetroidPrime2Region):
                     has_dark_suit(state, player),
                     has_light_suit(state, player),
                 ]),
+                state.has("Morph Ball", player),
             ]),
         ),
         MetroidPrime2Exit(
@@ -103,16 +102,14 @@ class BroodingGround_VenomousPondSideLower(MetroidPrime2Region):
         MetroidPrime2Exit(
             destination="Dark Torvus Bog - Brooding Ground (Venomous Pond Side Upper)",
             door=DoorCover.Opened,
-            rule=lambda state, player: condition_or([
+            rule=lambda state, player: condition_and([
                 # consider the amount of energy tank to return to safety
-                condition_and([
-                    can_activate_safe_zone(state, player),
-                    condition_or([
-                        state.count("Energy Tank", player) >= 1,
-                        has_dark_suit(state, player),
-                    ]),
+                condition_or([
+                    state.count("Energy Tank", player) >= 1,
+                    has_dark_suit(state, player),
+                    has_light_suit(state, player),
                 ]),
-                has_light_suit(state, player),
+                can_use_light_beam(state, player),
             ]),
         ),
     ]
@@ -132,6 +129,7 @@ class BroodingGround_VenomousPondSideUpper(MetroidPrime2Region):
                     has_dark_suit(state, player),
                     has_light_suit(state, player),
                 ]),
+                state.has("Morph Ball", player),
             ]),
         ),
         MetroidPrime2Exit(
