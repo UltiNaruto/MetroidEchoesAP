@@ -18,7 +18,7 @@ class CacheB(MetroidPrime2Region):
     exits_ = [
         MetroidPrime2Exit(
             destination="Dark Torvus Bog - Dark Torvus Temple (Below)",
-            door=DoorCover.Opened,
+            door=DoorCover.Any,
             rule=lambda state, player: condition_or([
                 # consider the amount of energy tank to return to safety
                 state.count("Energy Tank", player) >= 1,
