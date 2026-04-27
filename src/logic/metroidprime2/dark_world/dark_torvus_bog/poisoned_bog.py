@@ -1,12 +1,9 @@
 from BaseClasses import MultiWorld
 
 from ... import (
-    can_use_light_beam,
-    can_use_screw_attack,
+    can_activate_safe_zone,
     has_dark_suit,
     has_light_suit,
-    can_activate_safe_zone,
-    can_use_grapple_beam,
 )
 from .....Enums import DoorCover
 from .....Regions import MetroidPrime2Exit, MetroidPrime2Region
@@ -34,6 +31,11 @@ class PoisonedBog_Center(MetroidPrime2Region):
                 ]),
                 state.has("Space Jump", player),
             ]),
+        ),
+        MetroidPrime2Exit(
+            destination="Dark Torvus Bog - Poisoned Bog (Ing Cache)",
+            door=DoorCover.Opened,
+            rule=lambda state, player: has_light_suit(state, player),
         ),
         MetroidPrime2Exit(
             destination="Dark Torvus Bog - Poisoned Bog (Portal Chamber Side)",
@@ -91,12 +93,34 @@ class PoisonedBog_CacheASide(MetroidPrime2Region):
     ]
 
 
+class PoisonedBog_IngCache(MetroidPrime2Region):
+    name = "Poisoned Bog"
+    desc = "Ing Cache"
+    exits_ = [
+        MetroidPrime2Exit(
+            destination="Dark Torvus Bog - Portal Chamber (Center)",
+            door=DoorCover.Opened,
+            rule=lambda state, player: has_light_suit(state, player),
+        ),
+    ]
+
+    def __init__(self, region_name: str, player: int, multiworld: MultiWorld):
+        super().__init__(region_name, player, multiworld)
+
+        self.add_location(
+            name="Pickup (Sky Temple Key 3)",
+            can_access=lambda state, player: condition_and([
+                state.has("Dark Visor", player),
+            ]),
+        )
+
+
 class PoisonedBog_PortalChamberSide(MetroidPrime2Region):
     name = "Poisoned Bog"
     desc = "Portal Chamber Side"
     exits_ = [
         MetroidPrime2Exit(
-            destination="Dark Torvus Bog - Portal Chamber",
+            destination="Dark Torvus Bog - Portal Chamber (Poisoned Bog Side)",
             door=DoorCover.Any,
             rule=lambda state, player: condition_or([
                 # consider the amount of energy tank to return to safety

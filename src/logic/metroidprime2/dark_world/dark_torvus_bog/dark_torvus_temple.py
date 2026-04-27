@@ -2,8 +2,6 @@ from BaseClasses import MultiWorld
 
 from ... import (
     can_activate_safe_zone,
-    can_use_light_beam,
-    can_use_screw_attack,
     can_use_seeker_launcher,
     has_dark_suit,
     has_light_suit,
