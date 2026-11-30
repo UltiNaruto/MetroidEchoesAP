@@ -403,6 +403,11 @@ def can_activate_safe_zone(state: CollectionState, player: int) -> bool:
     ])
 
 
+def can_transfer_energy(state: CollectionState, player: int) -> bool:
+    # ETM logic will go here. Until then, you don't need it to transfer
+    return True
+
+
 def has_enough_sky_temple_keys(state: CollectionState, player: int) -> bool:
     options = cast(MetroidPrime2Options, state.multiworld.worlds[player].options)
     needed_sky_temple_keys_count: int = options.sky_temple_keys_count.value
