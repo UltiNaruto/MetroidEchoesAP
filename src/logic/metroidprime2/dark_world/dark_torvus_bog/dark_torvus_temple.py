@@ -1,12 +1,12 @@
-from BaseClasses import MultiWorld
+from BaseClasses import MultiWorld, ItemClassification
 
 from ... import (
-    can_activate_safe_zone,
     can_use_seeker_launcher,
     has_dark_suit,
     has_light_suit,
 )
 from .....Enums import DoorCover
+from .....Items import MetroidPrime2Item
 from .....Regions import MetroidPrime2Exit, MetroidPrime2Region
 from .....Utils import condition_and, condition_or
 
@@ -26,7 +26,7 @@ class DarkTorvusTemple(MetroidPrime2Region):
         ),
         MetroidPrime2Exit(
             destination="Dark Torvus Bog - Controller Access (Temple Side)",
-            door=DoorCover.Opened,
+            door=DoorCover.Any,
             rule=lambda state, player: condition_and([
                 # consider the amount of energy tank to return to safety
                 condition_or([
@@ -34,8 +34,7 @@ class DarkTorvusTemple(MetroidPrime2Region):
                     has_dark_suit(state, player),
                     has_light_suit(state, player),
                 ]),
-                state.has("Dark Visor", player),
-                state.has("Space Jump", player),
+                state.has_all(["Dark Visor", "Space Jump"], player),
             ]),
         ),
     ]
@@ -100,9 +99,7 @@ class DarkTorvusTemple_Below(MetroidPrime2Region):
             destination="Dark Torvus Bog - Dark Torvus Temple",
             door=DoorCover.Opened,
             rule=lambda state, player: condition_and([
-                state.has("Dark Torvus Key 1", player),
-                state.has("Dark Torvus Key 2", player),
-                state.has("Dark Torvus Key 3", player),
+                state.has_all(["Dark Torvus Key 1", "Dark Torvus Key 2", "Dark Torvus Key 3"], player),
             ]),
         ),
     ]

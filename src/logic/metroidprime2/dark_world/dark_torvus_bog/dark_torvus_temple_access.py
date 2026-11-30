@@ -2,7 +2,6 @@ from BaseClasses import MultiWorld
 
 from ... import (
     can_lay_bomb,
-    can_use_light_beam,
     has_dark_suit,
     has_light_suit,
 )

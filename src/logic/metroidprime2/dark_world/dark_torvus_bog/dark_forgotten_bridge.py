@@ -1,20 +1,22 @@
-from BaseClasses import MultiWorld
+from BaseClasses import MultiWorld, ItemClassification
 
 from ... import (
+    can_activate_light_portal,
+    can_activate_safe_zone,
+    can_lay_bomb,
+    can_use_screw_attack,
     has_dark_suit,
     has_light_suit,
-    can_activate_safe_zone,
-    can_use_light_beam,
-    can_use_screw_attack,
 )
 from .....Enums import DoorCover
+from .....Items import MetroidPrime2Item
 from .....Regions import MetroidPrime2Exit, MetroidPrime2Region
 from .....Utils import condition_and, condition_or
 
 
 class DarkForgottenBridge_Portal(MetroidPrime2Region):
     name = "Dark Forgotten Bridge"
-    desc = "Portal"
+    desc = "Light Portal Ledge"
     exits_ = [
         MetroidPrime2Exit(
             destination="Dark Torvus Bog - Dark Forgotten Bridge (Bomb Slot)",
@@ -64,14 +66,11 @@ class DarkForgottenBridge_Portal(MetroidPrime2Region):
                     ]),
                     has_light_suit(state, player),
                 ]),
-                state.has("Space Jump", player),
-                # TODO: Event name matching
-                state.has("Torvus Bog - Forgotten Bridge | Boost Gate Opened", player),
+                state.has_all(["Space Jump", "Torvus Bog - Forgotten Bridge | Spinner Activated"], player),
             ]),
         ),
         MetroidPrime2Exit(
-            # TODO Region name matching
-            destination="P|Torvus Bog - Forgotten Bridge (Portal)",
+            destination="P|Torvus Bog - Forgotten Bridge (Dark Portal Ledge)",
             door=DoorCover.Opened,
             rule=lambda state, player: can_activate_light_portal(state, player),
         ),
@@ -154,8 +153,7 @@ class DarkForgottenBridge_BombSlot(MetroidPrime2Region):
                 ]),
                 condition_or([
                     can_use_screw_attack(state, player),
-                    # TODO: Event name matching
-                    state.has("Dark Torvus - Dark Forgotten Bridge | Bomb Slot Activated", player),
+                    state.has("Dark Torvus Bog - Dark Forgotten Bridge | Bomb Slot Activated", player),
                 ]),
             ]),
         ),
@@ -168,7 +166,7 @@ class DarkForgottenBridge_BombSlot(MetroidPrime2Region):
         self.add_location(
             name="FB Bomb Slot",
             locked_item=MetroidPrime2Item(
-                name="Dark Torvus - Dark Forgotten Bridge | Bomb Slot Activated",
+                name="Dark Torvus Bog - Dark Forgotten Bridge | Bomb Slot Activated",
                 classification=ItemClassification.progression,
                 code=None,
                 player=player,
@@ -197,7 +195,7 @@ class DarkForgottenBridge_UpperHall(MetroidPrime2Region):
                     ]),
                 ]),
                 has_light_suit(state, player),
-                state.has("Torvus Bog - Forgotten Bridge | Boost Gate Opened", player),
+                state.has("Torvus Bog - Forgotten Bridge | Spinner Activated", player),
             ]),
         ),
         MetroidPrime2Exit(
@@ -219,8 +217,7 @@ class DarkForgottenBridge_UpperHall(MetroidPrime2Region):
                     state.has("Space Jump", player),
                     can_lay_bomb(state, player),
                 ]),
-                # TODO: Event name matching
-                state.has("Torvus Bog - Forgotten Bridge | Boost Gate Opened", player),
+                state.has("Torvus Bog - Forgotten Bridge | Spinner Activated", player),
             ]),
         ),
         MetroidPrime2Exit(
@@ -318,8 +315,7 @@ class DarkForgottenBridge_BroodingGroundSide(MetroidPrime2Region):
                 ]),
                 condition_or([
                     can_use_screw_attack(state, player),
-                    # TODO: Event name matching
-                    state.has("Dark Torvus - Dark Forgotten Bridge | Bomb Slot Activated", player),
+                    state.has("Dark Torvus Bog - Dark Forgotten Bridge | Bomb Slot Activated", player),
                 ]),
             ]),
         ),

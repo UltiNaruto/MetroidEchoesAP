@@ -30,7 +30,7 @@ class GloomVista(MetroidPrime2Region):
         ),
         MetroidPrime2Exit(
             # TODO: Match region name
-            destination="P|Torvus Bog - Meditation Vista",
+            destination="P|Torvus Bog - Meditation Vista (Entrance)",
             door=DoorCover.Opened,
             rule=lambda state, player: True,
         ),

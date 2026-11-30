@@ -1,13 +1,16 @@
-from BaseClasses import MultiWorld
+from BaseClasses import MultiWorld, ItemClassification
 
 from ... import (
     can_activate_safe_zone,
-    can_use_screw_attack,
+    can_lay_pb,
     can_use_boost_ball,
+    can_use_light_beam,
+    can_use_screw_attack,
     has_dark_suit,
     has_light_suit,
 )
 from .....Enums import DoorCover
+from .....Items import MetroidPrime2Item
 from .....Regions import MetroidPrime2Exit, MetroidPrime2Region
 from .....Utils import condition_and, condition_or
 
@@ -135,7 +138,7 @@ class DarkTorvusArena_Item(MetroidPrime2Region):
         super().__init__(region_name, player, multiworld)
 
         self.add_location(
-            name="Pickup (Dark Torvus Key 3)",
+            name="Pickup (Dark Torvus Key 1)",
             can_access=lambda state, player: condition_or([
                 can_use_screw_attack(state, player),
                 can_use_boost_ball(state, player),
@@ -174,7 +177,7 @@ class DarkTorvusArena_HalfPipe(MetroidPrime2Region):
                 code=None,
                 player=player,
             ),
-            #can_access=lambda state, player: chykka_combat_logic(state, player),
+            #can_access=lambda state, player: boost_guardian_combat_logic(state, player),
             can_access=lambda state, player: condition_and([
                 # consider the amount of energy tank to return to safety
                 condition_or([
@@ -182,18 +185,24 @@ class DarkTorvusArena_HalfPipe(MetroidPrime2Region):
                     condition_and([
                         has_dark_suit(state, player),
                         condition_or([
-                            state.count("Energy Tank", player) >= 6,
                             condition_and([
-                                can_lay_power_bomb(state, player),
-                            state.count("Energy Tank", player) >= 3,
+                                state.count("Energy Tank", player) >= 6,
+                                can_use_light_beam(state, player),
+                            ]),
+                            condition_and([
+                                can_lay_pb(state, player),
+                                state.count("Energy Tank", player) >= 3,
                             ]),
                         ]),
                     ]),
                     condition_and([
                         state.count("Energy Tank", player) >= 6,
-                        can_lay_power_bomb(state, player),
+                        can_lay_pb(state, player),
                     ]),
-                    has_light_suit(state, player),
+                    condition_and([
+                        has_light_suit(state, player),
+                        can_use_light_beam(state, player),
+                    ]),
                 ]),
             ]),
         )

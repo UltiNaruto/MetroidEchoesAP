@@ -1,8 +1,9 @@
 from BaseClasses import MultiWorld
 
 from ... import (
+    can_activate_light_portal,
+    can_activate_safe_zone,
     can_lay_bomb,
-    can_use_dark_beam,
     has_dark_suit,
     has_light_suit,
 )
@@ -34,7 +35,7 @@ class PortalChamber_PoisonedBogSide(MetroidPrime2Region):
             ]),
         ),
         MetroidPrime2Exit(
-            destination="Dark Torvus Bog - Portal Chamber (Portal)",
+            destination="Dark Torvus Bog - Portal Chamber (Center)",
             door=DoorCover.Opened,
             rule=lambda state, player: condition_and([
                 condition_or([
@@ -70,9 +71,9 @@ class PortalChamber_PoisonedBogSide(MetroidPrime2Region):
     ]
 
 
-class PortalChamber_Portal(MetroidPrime2Region):
+class PortalChamber_Center(MetroidPrime2Region):
     name = "Portal Chamber"
-    desc = "Portal"
+    desc = "Center"
     exits_ = [
         MetroidPrime2Exit(
             destination="Dark Torvus Bog - Portal Chamber (Poisoned Bog Side)",
@@ -89,7 +90,7 @@ class PortalChamber_Portal(MetroidPrime2Region):
         ),
         MetroidPrime2Exit(
             # TODO: match Torvus PR's region name
-            destination="P|Torvus Bog - PortalChamber (Portal)",
+            destination="P|Torvus Bog - Portal Chamber (Center)",
             door=DoorCover.Opened,
             rule=lambda state, player: can_activate_light_portal(state, player),
         ),

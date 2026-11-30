@@ -1,9 +1,10 @@
 from BaseClasses import MultiWorld
 
 from ... import (
+    can_activate_safe_zone,
+    can_use_light_beam,
     has_dark_suit,
     has_light_suit,
-    can_activate_safe_zone,
 )
 from .....Enums import DoorCover
 from .....Regions import MetroidPrime2Exit, MetroidPrime2Region
@@ -19,12 +20,9 @@ class BroodingGround_ForgottenBridgeSideLower(MetroidPrime2Region):
             door=DoorCover.SuperMissile,
             rule=lambda state, player: condition_or([
                 # consider the amount of energy tank to return to safety
+                can_activate_safe_zone(state, player),
                 condition_and([
-                    can_activate_safe_zone(state, player),
-                    condition_or([
-                        state.count("Energy Tank", player) >= 1,
-                        has_dark_suit(state, player),
-                    ]),
+                    state.has("Space Jump", player),
                 ]),
                 has_light_suit(state, player),
             ]),
@@ -35,7 +33,7 @@ class BroodingGround_ForgottenBridgeSideLower(MetroidPrime2Region):
             rule=lambda state, player: condition_and([
                 # consider the amount of energy tank to return to safety
                 condition_or([
-                    state.count("Energy Tank", player) >= 1,
+                    state.count("Energy Tank", player) >= 2,
                     has_dark_suit(state, player),
                     has_light_suit(state, player),
                 ]),
@@ -70,7 +68,7 @@ class BroodingGround_ForgottenBridgeSideUpper(MetroidPrime2Region):
                 condition_and([
                     can_activate_safe_zone(state, player),
                     condition_or([
-                        state.count("Energy Tank", player) >= 1,
+                        state.count("Energy Tank", player) >= 2,
                         has_dark_suit(state, player),
                     ]),
                 ]),
@@ -105,7 +103,7 @@ class BroodingGround_VenomousPondSideLower(MetroidPrime2Region):
             rule=lambda state, player: condition_and([
                 # consider the amount of energy tank to return to safety
                 condition_or([
-                    state.count("Energy Tank", player) >= 1,
+                    state.count("Energy Tank", player) >= 2,
                     has_dark_suit(state, player),
                     has_light_suit(state, player),
                 ]),
@@ -140,7 +138,7 @@ class BroodingGround_VenomousPondSideUpper(MetroidPrime2Region):
                 condition_and([
                     can_activate_safe_zone(state, player),
                     condition_or([
-                        state.count("Energy Tank", player) >= 1,
+                        state.count("Energy Tank", player) >= 2,
                         has_dark_suit(state, player),
                     ]),
                 ]),

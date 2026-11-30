@@ -16,7 +16,7 @@ class CacheA(MetroidPrime2Region):
         MetroidPrime2Exit(
             destination="Dark Torvus Bog - Poisoned Bog (Cache A Side)",
             door=DoorCover.Any,
-            rule=lambda state, player: condition_condition_or([
+            rule=lambda state, player: condition_or([
                 # consider the amount of energy tank to return to safety
                 condition_and([
                     can_activate_safe_zone(state, player),
@@ -26,6 +26,7 @@ class CacheA(MetroidPrime2Region):
                     ]),
                 ]),
                 has_light_suit(state, player),
+            ]),
         ),
     ]
 

@@ -1,12 +1,13 @@
-from BaseClasses import MultiWorld
+from BaseClasses import MultiWorld, ItemClassification
 
 from ... import (
-    has_dark_suit,
-    has_light_suit,
     can_lay_bomb,
     can_transfer_energy,
+    has_dark_suit,
+    has_light_suit,
 )
 from .....Enums import DoorCover
+from .....Items import MetroidPrime2Item
 from .....Regions import MetroidPrime2Exit, MetroidPrime2Region
 from .....Utils import condition_and, condition_or
 
@@ -16,7 +17,7 @@ class DarkTorvusEnergyController(MetroidPrime2Region):
     exits_ = [
         MetroidPrime2Exit(
             destination="Dark Torvus Bog - Dark Controller Access",
-            door=DoorCover.Opened,
+            door=DoorCover.Any,
             rule=lambda state, player: condition_and([
                 condition_or([
                     # consider the amount of energy tank to return to safety

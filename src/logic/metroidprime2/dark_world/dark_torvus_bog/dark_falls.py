@@ -1,9 +1,9 @@
 from BaseClasses import MultiWorld
 
 from ... import (
+    can_activate_safe_zone,
     has_dark_suit,
     has_light_suit,
-    can_activate_safe_zone,
 )
 from .....Enums import DoorCover
 from .....Regions import MetroidPrime2Exit, MetroidPrime2Region

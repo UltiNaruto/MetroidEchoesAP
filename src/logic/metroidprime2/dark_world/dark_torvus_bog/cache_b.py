@@ -1,12 +1,8 @@
 from BaseClasses import MultiWorld
 
 from ... import (
-    can_use_light_beam,
-    can_use_screw_attack,
     has_dark_suit,
     has_light_suit,
-    can_activate_safe_zone,
-    can_use_grapple_beam,
 )
 from .....Enums import DoorCover
 from .....Regions import MetroidPrime2Exit, MetroidPrime2Region
